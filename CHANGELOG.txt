@@ -2,6 +2,12 @@
 
 All notable changes to nas-picture-manager are documented in this file.
 
+## [0.9.3]
+
+### Changed
+
+- Update nas-app-core dependency to v0.2.0 and enhance gzip handling in router.
+
 ## [0.9.2]
 
 ### Changed
