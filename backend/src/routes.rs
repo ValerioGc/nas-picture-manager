@@ -53,7 +53,11 @@ pub fn build_router() -> Router {
 /// Serve the built UI on the same listener as the API, with no HTML fallback for missing files.
 pub fn build_router_with_ui(directory: impl Into<PathBuf>) -> Router {
     build_router()
-        .fallback_service(ServeDir::new(directory.into()).not_found_service(get(not_found)))
+        .fallback_service(
+            ServeDir::new(directory.into())
+                .precompressed_gzip()
+                .not_found_service(get(not_found)),
+        )
         .layer(axum::middleware::from_fn(security_headers))
 }
 

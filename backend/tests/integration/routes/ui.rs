@@ -65,3 +65,32 @@ async fn installed_ui_and_api_share_a_router_without_masking_missing_resources()
     }
     std::fs::remove_dir_all(directory).unwrap();
 }
+
+#[tokio::test]
+async fn sends_the_gzip_copy_only_to_a_browser_that_takes_it() {
+    let directory =
+        std::env::temp_dir().join(format!("picture-manager-gzip-{}", std::process::id()));
+    std::fs::create_dir_all(directory.join("assets")).unwrap();
+    std::fs::write(directory.join("assets/app.js"), "script").unwrap();
+    std::fs::write(directory.join("assets/app.js.gz"), "gzip copy").unwrap();
+    let router = nas_picture_manager_axum::build_router_with_ui(&directory);
+    for (accepted, encoding, expected) in [
+        ("gzip", Some("gzip"), "gzip copy"),
+        ("identity", None, "script"),
+    ] {
+        let request = Request::builder()
+            .uri("/assets/app.js")
+            .header("accept-encoding", accepted)
+            .body(Body::empty())
+            .unwrap();
+        let response = router.clone().oneshot(request).await.unwrap();
+        let sent = response
+            .headers()
+            .get("content-encoding")
+            .map(|value| value.to_str().unwrap().to_owned());
+        assert_eq!(sent.as_deref(), encoding);
+        let bytes = response.into_body().collect().await.unwrap().to_bytes();
+        assert_eq!(bytes, expected);
+    }
+    std::fs::remove_dir_all(directory).unwrap();
+}

@@ -19,7 +19,7 @@ const emit = defineEmits<{ open: [] }>();
     data-testid="viewer_toolbar"
   >
     <div v-if="imageReady" class="viewer_identity">
-      <span class="file_name" data-testid="file_name" :title="currentName">
+      <span class="file_name nas_selectable" data-testid="file_name" :title="currentName">
         {{ currentName }}
       </span>
     </div>

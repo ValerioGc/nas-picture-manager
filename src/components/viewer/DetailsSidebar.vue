@@ -40,11 +40,11 @@ const rows = computed(() =>
     <dl class="card">
       <div>
         <dt>{{ t('info.file') }}</dt>
-        <dd>{{ info.name }}</dd>
+        <dd class="nas_selectable">{{ info.name }}</dd>
       </div>
       <div>
         <dt>{{ t('info.folder') }}</dt>
-        <dd>{{ info.folder || t('info.unknown') }}</dd>
+        <dd class="nas_selectable">{{ info.folder || t('info.unknown') }}</dd>
       </div>
     </dl>
     <dl class="card">
