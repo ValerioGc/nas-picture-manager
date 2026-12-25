@@ -37,7 +37,7 @@ and assembles the frontend bundle as `dist/` in the archive. `pnpm run nas:test`
 installability, API and version on the Unix socket from a directory outside the checkout.
 
 Packaging and package checks come from `nas-base-app` (`@valeriogc/nas-base-app`), as in the
-other applications, with the Cargo manifest of the single crate. The versions of package.json, NAS manifest, Cargo and Sonar must
+other applications, with the Cargo manifest of the single crate. The versions of package.json, NAS manifest and Cargo must
 match. The pipeline produces only the Linux NAS package and its checksum.
 
 ## Execution and catalogue
