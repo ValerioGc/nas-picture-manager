@@ -5,8 +5,8 @@ use crate::images::{
 use image::{DynamicImage, GenericImageView, ImageFormat};
 use std::io::Cursor;
 
-/// Export a decoded image, reusing its full-resolution buffer when it is uniquely owned.
-/// `transformed` marks an annotation layer already expressed in output coordinates.
+/// Reuses the full-resolution buffer when it is uniquely owned. `transformed` marks an annotation
+/// layer already in output coordinates.
 pub fn export_decoded(
     source: DecodedImage,
     edits: &ImageEdits,

@@ -91,7 +91,6 @@ export function exportName(name: string, format: ExportFormat) {
   return `${name.replace(/\.[^.]+$/, '')}_edited.${format === 'jpeg' ? 'jpg' : format}`;
 }
 
-/** Export the edited copy and download it, returning its file name. */
 export async function saveImage(
   entry: ImageEntry,
   edits: ImageEdits,

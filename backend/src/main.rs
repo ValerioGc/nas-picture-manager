@@ -63,7 +63,6 @@ fn ui_directory() -> io::Result<PathBuf> {
     Ok(directory.join("../dist"))
 }
 
-/// Wait for Ctrl+C or for the SIGTERM of the service manager.
 async fn shutdown_signal() {
     let interrupt = async {
         tokio::signal::ctrl_c()

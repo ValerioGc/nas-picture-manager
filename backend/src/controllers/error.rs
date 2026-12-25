@@ -30,7 +30,6 @@ impl From<BytesRejection> for ImageApiError {
     }
 }
 
-/// Map each error to its HTTP status with a JSON body.
 impl IntoResponse for ImageApiError {
     fn into_response(self) -> Response {
         let status = match self.0 {

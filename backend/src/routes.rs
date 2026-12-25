@@ -1,5 +1,3 @@
-//! Routing table with every path served by the application.
-
 use axum::{
     extract::Request,
     http::{header, HeaderValue, StatusCode},

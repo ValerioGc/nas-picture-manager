@@ -61,7 +61,6 @@ pub(crate) fn image_info(
     }
 }
 
-/// Downscale the image to fit the preview edge, keeping its aspect ratio.
 pub(crate) fn preview(decoded: &DynamicImage) -> DynamicImage {
     if decoded.width() <= MAX_PREVIEW_EDGE && decoded.height() <= MAX_PREVIEW_EDGE {
         return decoded.clone();

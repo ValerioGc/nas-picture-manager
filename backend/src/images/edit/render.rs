@@ -5,7 +5,6 @@ use crate::images::{
     ImageDocument, ImageEdits, ImageError,
 };
 
-/// Render the bounded preview of a decoded image with the given edits.
 pub fn render_decoded(
     source: &DecodedImage,
     edits: &ImageEdits,

@@ -28,7 +28,6 @@ pub(super) async fn inspect(
     document_response(document, &headers).await
 }
 
-/// Return the preview of an upload with the requested edits.
 pub(super) async fn render(
     State(worker): State<Arc<ImageWorker>>,
     Extension(permit): Extension<WorkPermit>,
