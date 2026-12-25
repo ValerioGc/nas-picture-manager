@@ -21,8 +21,8 @@ the target NAS also checks that the binary actually starts on that system.
 Output on x64:
 
 ```text
-release-assets/nas-picture-manager-0.1.4-linux-x64.tar.gz
-release-assets/nas-picture-manager-0.1.4-linux-x64.tar.gz.sha256
+release-assets/nas-picture-manager-<version>-linux-x64.tar.gz
+release-assets/nas-picture-manager-<version>-linux-x64.tar.gz.sha256
 
 Content of the archive:
 nas-app.json
@@ -56,30 +56,6 @@ server, letting the requests in progress finish, and remove the socket the proce
 start an inactive socket is removed; an active socket, a regular file or a link are preserved and
 the start fails. A `--listen` argument without a path, or an empty path, is an error.
 
-To start the app by hand from the directory of the launcher project, after extracting the package
-into `backend/data/dev-apps/nas-picture-manager/`:
-
-```bash
-mkdir -p backend/data/dev-sockets
-backend/data/dev-apps/nas-picture-manager/bin/nas-picture-manager-axum \
-  --listen backend/data/dev-sockets/nas-picture-manager.sock
-```
-
-The directory holding the socket must already exist and be writable.
-
-The initial catalogue of the launcher includes this entry for `ValerioGc/nas-picture-manager`:
-
-```json
-{
-  "id": "nas-picture-manager",
-  "name": "Immagini",
-  "info": "Visualizza e modifica immagini.",
-  "provider": "github",
-  "repository": "ValerioGc/nas-picture-manager",
-  "asset": "nas-picture-manager-{version}-linux-x64.tar.gz"
-}
-```
-
 The catalogue belongs to the launcher: the app does not change it. Inside the launcher, **Open
 file** and **Ctrl+O** ask for the `file-picker` provider of Explorer (`nas-file-manager`), with
 multiple selection and a filter for the supported images. The picker browses and searches the NAS
@@ -88,13 +64,6 @@ provider installed the app shows an error and keeps the current image. In standa
 picker of the browser remains; dragging from the computer remains available. A link
 `?path=%2F...` loads the image from the authenticated download endpoint of Explorer. Picture Manager
 does not browse NAS folders directly, so `permissions.paths` and `provides` are empty.
-
-To turn the picker on in an existing NAS, update the launcher, Explorer and Picture Manager
-together. Explorer must be installed and hold the `/srv/storage` permission; the launcher starts
-the provider. Updating the launcher keeps the existing catalogue: if it still holds
-`picture-manager`, replace that entry with `nas-picture-manager` and the repository and asset given
-above. The new identity requires the `nas-picture-manager` package; an installation with the old ID
-is not renamed automatically.
 
 The Unix transport lets the proxy of the launcher reach the app directly. Managing the process and
 its start remains the launcher's job.
@@ -113,67 +82,12 @@ Starting the download of an exported copy sends a `notify` notification to that 
 shell API is never called from the browser. In standalone mode the `theme` and `lang` URL
 parameters remain available.
 
-## Reusable installability test
+## Installability test
 
-The package test is `scripts/axium/test-nas-package.mjs` of `@valeriogc/nas-base-app`, run by
-`nas-base-app test-package` (and by `pnpm run nas:test` through `nas-base-app smoke`). The file
-is self-contained and imports nothing of nas-picture-manager. It requires only **Node.js 22.18+**, uses the
-built-in modules and needs no `npm install`. The `.mjs` extension lets it run outside a Node
-project as well. The start test requires Linux with `/proc` reachable and a binary compatible with
-the machine. Running the test needs no root, launcher, Python, Cargo or tar command.
-
-```bash
-pnpm exec nas-base-app test-package \
-  release-assets/nas-picture-manager-0.1.4-linux-x64.tar.gz \
-  --expected-id nas-picture-manager \
-  --expected-version v0.1.4 \
-  --asset-template 'nas-picture-manager-{version}-linux-x64.tar.gz' \
-  --api-path /health --version-field version
-```
-
-For another app:
-
-```bash
-node test-nas-package.mjs other-app-1.2.0-linux-arm64.tar.gz \
-  --expected-id other-app --expected-version 1.2.0 \
-  --api-path /api/status
-```
-
-The test checks:
-
-- Checksum `<archive>.sha256`, name/version and safe paths before the extraction.
-- Manifest at the root, ID, protocol, declared socket, permissions and capabilities.
-- Presence of the icon and of the executable, with execute permission.
-- Start of the extracted binary in a temporary directory, with a working directory outside the
-  package and a temporary socket passed with `--listen` and `NAS_APP_SOCKET`.
-- HTML answer, availability of the local assets referenced directly in the HTML and JSON answers of
-  the given endpoints.
-- Version of the API answers, when `--version-field` is given.
-- Ownership of the Unix listener by the started process, and no listening TCP port belonging to
-  that process.
-- Stop through SIGTERM, cleanup of the test processes and of the temporary files.
-
-The result is an exit code 0 (success) or 1 (error), suitable for CI. Without the path of the
-archive, the script uses `nas-app.json` and the local platform to look for the package in
-`release-assets/`; given an explicit archive it stays self-contained and can be copied into other
-projects. `--api-path` can be repeated and defaults to `/health`: this endpoint is a convention of
-the test, not a requirement of APPS.md. `--version-field` applies to every given endpoint. The
-probe calls are GET and expect HTTP 200 without redirect. `--ui-path`, `--env KEY=VALUE`,
-`--timeout` and `--checksum` adapt the test; see `--help`.
-
-The test reads tar or tar.gz archives, with USTAR/PAX headers and GNU long names. It also checks
-the header checksums, duplicate paths and link targets. It refuses special files, setuid/setgid
-privileges, sparse files and tar numeric fields in binary format. The archive is read in memory:
-the default limit is 512 MiB for both the compressed file and the expanded tar, adjustable with
-`--max-unpacked-mib`.
-
-`--archive-only` checks the package without running it, even from a system other than the target.
-The full mode **runs the program contained in the archive**: use it with trusted packages. The
-temporary directory is no security sandbox. The test runs no JavaScript in the browser, does not
-check the installation through the launcher API and certifies no hardware other than the machine
-it runs on.
-
-The regression tests of the script, faulty packages included, live in the library.
+`pnpm run nas:test` runs `nas-base-app smoke` on the package of the current version. It checks the
+checksum, the manifest, the icon and the executable, starts the binary on a temporary socket and
+verifies the interface, the API and the absence of TCP ports. The options are described in
+`scripts/README.md` of nas-base-app and by `nas-base-app test-package --help`.
 
 ## Quality gate and release
 
