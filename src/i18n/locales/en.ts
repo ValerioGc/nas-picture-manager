@@ -1,8 +1,7 @@
 const en = {
   'viewer.title': 'Pictures',
   'viewer.open': 'Open file',
-  'viewer.pickerUnavailable':
-    'Unable to browse NAS files. The Files app has to be installed and available.',
+  'viewer.pickerUnavailable': 'File selection not available. The Files app is required.',
   'viewer.empty.drop': 'Images open with the button or by dropping them here.',
   'viewer.empty.title': 'No image open',
   'viewer.previous': 'Previous image',
@@ -10,15 +9,14 @@ const en = {
   'viewer.loading': 'Opening the image',
   'viewer.drop': 'Drop images here',
   'viewer.error.invalid_input': 'The selected file is not valid.',
-  'viewer.error.file_too_large': 'File size limit exceeded (maximum 30 MiB).',
-  'viewer.error.pixel_limit_exceeded': 'Image resolution limit exceeded (maximum 100 megapixels).',
-  'viewer.error.dimension_limit_exceeded':
-    'Image side length limit exceeded (maximum 16,384 pixels).',
-  'viewer.error.decode_memory_limit_exceeded': 'Memory limit for opening the image exceeded.',
-  'viewer.error.too_many_files': 'File count limit exceeded (maximum 500 images).',
+  'viewer.error.file_too_large': 'The file exceeds the 30 MiB limit.',
+  'viewer.error.pixel_limit_exceeded': 'The image exceeds the 100 megapixel limit.',
+  'viewer.error.dimension_limit_exceeded': 'One side of the image exceeds the 16,384 pixel limit.',
+  'viewer.error.decode_memory_limit_exceeded': 'The image requires more memory than allowed.',
+  'viewer.error.too_many_files': 'At most 500 images can be opened.',
   'viewer.error.unsupported_format': 'This image format is not supported.',
   'viewer.error.invalid_image': 'The image is damaged or cannot be read.',
-  'viewer.error.unavailable': 'Unable to open the image. The file or the service is not available.',
+  'viewer.error.unavailable': 'Unable to open the image. File or service not available.',
   'viewer.error.busy': 'An image is already being processed. Retry once it ends.',
   'viewer.error.title': 'Error loading the image',
   'viewer.retry': 'Open another image',
@@ -65,7 +63,7 @@ const en = {
   'zoom.custom': 'Custom zoom (%)',
   'zoom.apply': 'Apply zoom',
   'zoom.invalid': 'Allowed values from 10 to 400.',
-  'edit.notice': 'Edits are a preview and are kept only by saving a copy.',
+  'edit.notice': 'Edits are kept only by saving a copy.',
   'edit.save': 'Save a copy',
   'edit.saving': 'Saving',
   'edit.processing': 'Updating the preview',
@@ -73,8 +71,7 @@ const en = {
   'edit.download.started': 'Copy download started',
   'edit.unsaved': 'Unsaved changes',
   'edit.discard': 'Discard the unsaved changes to this image?',
-  'edit.leave_panel':
-    'Discard unsaved changes and leave Edit? The image returns to the original and added drawings are removed.',
+  'edit.leave_panel': 'Leave Edit? Unsaved changes and added drawings will be lost.',
   'edit.leave_panel_confirm': 'Discard changes',
   'edit.keep_editing': 'Continue editing',
   'edit.unsaved_title': 'Unsaved changes',
@@ -104,7 +101,7 @@ const en = {
   'annotations.surface': 'Draw or select annotations on the image',
   'annotations.help': 'How to use the tools',
   'annotations.hint':
-    'Dragging draws, with Shift a square. A click on an annotation selects it to move or resize it. Arrow keys move the selection or resize the focused handle. Ctrl or Cmd with Z undoes annotations.',
+    'Dragging draws, with Shift a square. A click selects an annotation, which can also be moved or resized with the arrow keys. Ctrl or Cmd with Z undoes.',
   'annotations.color': 'Color',
   'annotations.size': 'Stroke width',
   'annotations.opacity': 'Opacity',
@@ -116,7 +113,7 @@ const en = {
   'annotations.redo': 'Redo',
   'annotations.delete': 'Delete',
   'annotations.limit':
-    'Annotation limit reached (200 objects or 20,000 points). An annotation has to be removed to continue.',
+    'Limit of 200 annotations or 20,000 points reached. An annotation has to be removed to continue.',
 };
 
 export default en;

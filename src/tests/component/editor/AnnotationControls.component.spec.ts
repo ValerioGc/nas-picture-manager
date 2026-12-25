@@ -86,7 +86,7 @@ describe('AnnotationControls', () => {
     viewer.setAnnotationTool('circle');
     viewer.annotations = Array.from({ length: 200 }, (_, id) => annotation({ id }));
     const wrapper = mount(AnnotationControls);
-    expect(wrapper.get('output').text()).toContain('Limite di annotazioni');
+    expect(wrapper.get('output').text()).toContain('Limite di 200 annotazioni');
     viewer.startCrop();
     await wrapper.vm.$nextTick();
     expect(

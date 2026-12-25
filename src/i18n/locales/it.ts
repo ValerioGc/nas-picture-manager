@@ -1,8 +1,7 @@
 const it = {
   'viewer.title': 'Immagini',
   'viewer.open': 'Apri file',
-  'viewer.pickerUnavailable':
-    'Impossibile sfogliare i file del NAS. È necessaria l’app File installata e disponibile.',
+  'viewer.pickerUnavailable': 'Selezione dei file non disponibile. È necessaria l’app File.',
   'viewer.empty.drop': 'È possibile aprire le immagini con il pulsante o trascinandole qui.',
   'viewer.empty.title': 'Nessuna immagine aperta',
   'viewer.previous': 'Immagine precedente',
@@ -10,17 +9,16 @@ const it = {
   'viewer.loading': 'Apertura dell’immagine in corso',
   'viewer.drop': 'Rilascia qui le immagini',
   'viewer.error.invalid_input': 'Il file selezionato non è valido.',
-  'viewer.error.file_too_large': 'Limite di peso del file superato (massimo 30 MiB).',
-  'viewer.error.pixel_limit_exceeded':
-    'Limite di dimensione dell’immagine superato (massimo 100 megapixel).',
+  'viewer.error.file_too_large': 'Il file supera il limite di 30 MiB.',
+  'viewer.error.pixel_limit_exceeded': 'L’immagine supera il limite di 100 megapixel.',
   'viewer.error.dimension_limit_exceeded':
-    'Limite di lunghezza del lato dell’immagine superato (massimo 16.384 pixel).',
-  'viewer.error.decode_memory_limit_exceeded': 'Limite di memoria per aprire l’immagine superato.',
-  'viewer.error.too_many_files': 'Limite di numero di file superato (massimo 500 immagini).',
+    'Un lato dell’immagine supera il limite di 16.384 pixel.',
+  'viewer.error.decode_memory_limit_exceeded':
+    'L’immagine richiede più memoria di quella consentita.',
+  'viewer.error.too_many_files': 'È possibile aprire al massimo 500 immagini.',
   'viewer.error.unsupported_format': 'Questo formato immagine non è supportato.',
   'viewer.error.invalid_image': 'L’immagine è danneggiata o non può essere letta.',
-  'viewer.error.unavailable':
-    'Impossibile aprire l’immagine. Il file o il servizio non sono disponibili.',
+  'viewer.error.unavailable': 'Impossibile aprire l’immagine. File o servizio non disponibile.',
   'viewer.error.busy': 'Elaborazione già in corso. Riprovare al termine.',
   'viewer.error.title': 'Errore durante il caricamento dell’immagine',
   'viewer.retry': 'Apri un’altra immagine',
@@ -67,7 +65,7 @@ const it = {
   'zoom.custom': 'Zoom personalizzato (%)',
   'zoom.apply': 'Applica zoom',
   'zoom.invalid': 'Valori ammessi da 10 a 400.',
-  'edit.notice': 'Le modifiche sono in anteprima e vengono conservate solo salvando una copia.',
+  'edit.notice': 'Le modifiche vengono conservate solo salvando una copia.',
   'edit.save': 'Salva una copia',
   'edit.saving': 'Salvataggio in corso',
   'edit.processing': 'Aggiornamento dell’anteprima in corso',
@@ -76,7 +74,7 @@ const it = {
   'edit.unsaved': 'Modifiche non salvate',
   'edit.discard': 'Abbandonare le modifiche non salvate a questa immagine?',
   'edit.leave_panel':
-    'Annullare le modifiche non salvate e uscire da Modifica? L’immagine torna all’originale e i disegni aggiunti vengono eliminati.',
+    'Uscire da Modifica? Le modifiche non salvate e i disegni aggiunti andranno persi.',
   'edit.leave_panel_confirm': 'Annulla modifiche',
   'edit.keep_editing': 'Continua modifica',
   'edit.unsaved_title': 'Modifiche non salvate',
@@ -107,7 +105,7 @@ const it = {
   'annotations.surface': 'Disegna o seleziona annotazioni sull’immagine',
   'annotations.help': 'Come usare gli strumenti',
   'annotations.hint':
-    'Il trascinamento disegna, con Shift un quadrato. Un clic su un’annotazione la seleziona per spostarla o ridimensionarla. Le frecce spostano la selezione o ridimensionano il punto attivo. Ctrl o Cmd con Z annulla le annotazioni.',
+    'Il trascinamento disegna, con Shift un quadrato. Un clic seleziona un’annotazione, che si sposta o si ridimensiona anche con le frecce. Ctrl o Cmd con Z annulla.',
   'annotations.color': 'Colore',
   'annotations.size': 'Spessore',
   'annotations.opacity': 'Opacità',
@@ -119,7 +117,7 @@ const it = {
   'annotations.redo': 'Ripeti',
   'annotations.delete': 'Elimina',
   'annotations.limit':
-    'Limite di annotazioni raggiunto (200 oggetti o 20.000 punti). Per continuare è necessario eliminare un’annotazione.',
+    'Limite di 200 annotazioni o 20.000 punti raggiunto. Per continuare è necessario eliminare un’annotazione.',
 };
 
 export default it;

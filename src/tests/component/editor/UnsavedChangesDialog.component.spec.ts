@@ -46,7 +46,7 @@ describe('UnsavedChangesDialog', () => {
     viewer.edits.brightness = 20;
     const confirmation = viewer.canLeave('panel');
     const wrapper = mount(UnsavedChangesDialog);
-    expect(wrapper.get('#unsaved_message').text()).toContain('torna all’originale');
+    expect(wrapper.get('#unsaved_message').text()).toContain('andranno persi');
     expect(wrapper.get('[data-testid="unsaved_discard"]').text()).toBe('Annulla modifiche');
     expect(wrapper.get('[data-testid="unsaved_cancel"]').text()).toBe('Continua modifica');
     await wrapper.get('[data-testid="unsaved_discard"]').trigger('click');

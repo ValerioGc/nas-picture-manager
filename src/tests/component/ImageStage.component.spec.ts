@@ -19,17 +19,11 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('ImageStage', () => {
   it.each([
-    ['file_too_large', 'Limite di peso del file superato (massimo 30 MiB).'],
-    [
-      'pixel_limit_exceeded',
-      'Limite di dimensione dell’immagine superato (massimo 100 megapixel).',
-    ],
-    [
-      'dimension_limit_exceeded',
-      'Limite di lunghezza del lato dell’immagine superato (massimo 16.384 pixel).',
-    ],
-    ['decode_memory_limit_exceeded', 'Limite di memoria per aprire l’immagine superato.'],
-    ['too_many_files', 'Limite di numero di file superato (massimo 500 immagini).'],
+    ['file_too_large', 'Il file supera il limite di 30 MiB.'],
+    ['pixel_limit_exceeded', 'L’immagine supera il limite di 100 megapixel.'],
+    ['dimension_limit_exceeded', 'Un lato dell’immagine supera il limite di 16.384 pixel.'],
+    ['decode_memory_limit_exceeded', 'L’immagine richiede più memoria di quella consentita.'],
+    ['too_many_files', 'È possibile aprire al massimo 500 immagini.'],
   ] as const)('shows only the cause for %s', (code, message) => {
     setLocale('it');
     const viewer = useViewerStore();
