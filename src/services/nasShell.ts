@@ -75,6 +75,16 @@ function applyPalette(palette: unknown) {
   }
 }
 
+/** Lets the desktop show through the window, on the background of the shared theme. */
+function applyWindowOpacity(value: unknown) {
+  const style = document.documentElement.style;
+  if (typeof value === 'number' && value >= 0 && value <= 100) {
+    style.setProperty('--nas-window-opacity', `${value}%`);
+  } else {
+    style.removeProperty('--nas-window-opacity');
+  }
+}
+
 function receiveFileSelection(message: object) {
   if (!('requestId' in message) || typeof message.requestId !== 'string') {
     return;
@@ -130,6 +140,7 @@ function receiveContext(context: unknown, origin: string) {
     style.removeProperty('--accent-soft');
   }
   applyPalette('palette' in context ? context.palette : undefined);
+  applyWindowOpacity('windowOpacity' in context ? context.windowOpacity : undefined);
 }
 
 /** Accept context only from the embedding launcher on this same origin. */

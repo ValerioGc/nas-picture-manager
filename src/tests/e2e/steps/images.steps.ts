@@ -140,3 +140,19 @@ Then('the compact panel is scrollable and can be closed', async ({ page }) => {
 
   await expect(page.getByTestId('image_sidebar')).toHaveCount(0);
 });
+
+Then('the details are whole and scroll to the last one', async ({ page }) => {
+  const sidebar = page.getByTestId('image_sidebar');
+  const cards = sidebar.locator('dl');
+  await expect(cards).toHaveCount(3);
+
+  const cut = await cards.evaluateAll(
+    (elements) => elements.filter((card) => card.scrollHeight > card.clientHeight).length,
+  );
+  expect(cut).toBe(0);
+
+  await page.screenshot({ animations: 'disabled', path: 'test-results/viewer-info-compact.png' });
+  await cards.last().hover();
+  await page.mouse.wheel(0, 2000);
+  await expect(cards.last().locator('dd').last()).toBeInViewport({ ratio: 1 });
+});

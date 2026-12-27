@@ -43,3 +43,10 @@ Feature: Image viewer
     And I use a compact window
     And I open the edit panel
     Then the compact panel is scrollable and can be closed
+
+  Scenario: Every detail can be reached in a compact window
+    Given I open the application
+    When I select two images
+    And I use a compact window
+    And I open the details panel
+    Then the details are whole and scroll to the last one

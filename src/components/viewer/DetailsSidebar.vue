@@ -72,6 +72,7 @@ const rows = computed(() =>
 <style scoped lang="scss">
 
 .card {
+  flex-shrink: 0;
   background: var(--surface-soft);
   border-radius: $radius_medium;
   overflow: hidden;

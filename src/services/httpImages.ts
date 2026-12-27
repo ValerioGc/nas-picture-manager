@@ -5,6 +5,7 @@ import { t } from '@/i18n';
 import { notifyShell } from '@/services/nasShell';
 import { imageWork } from '@/services/imageWork';
 import { IMAGE_DOCUMENT_TYPE, readImageDocument } from '@/services/imageDocument';
+import { folderLabel } from '@/services/volumes';
 
 /** Load a selected NAS image only when the viewer needs its bytes. */
 async function sourceFile(entry: ImageEntry, signal?: AbortSignal): Promise<File> {
@@ -145,8 +146,7 @@ export const platform: ImagePlatform = {
       document.info.name = entry.name;
       document.info.modified = file.lastModified || null;
       if (entry.source) {
-        document.info.folder =
-          entry.source.path.slice(0, entry.source.path.lastIndexOf('/')) || '/';
+        document.info.folder = await folderLabel(entry.source, signal);
       }
 
       return document;

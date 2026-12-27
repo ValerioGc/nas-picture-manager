@@ -40,6 +40,20 @@ afterEach(() => {
 });
 
 describe('NAS shell protocol', () => {
+  it('follows the opacity of the windows only when it is a percentage', () => {
+    const opacity = () => document.documentElement.style.getPropertyValue('--nas-window-opacity');
+    const send = (windowOpacity: unknown) =>
+      receive({ ...context(), context: { ...context().context, windowOpacity } });
+
+    send(64);
+    expect(opacity()).toBe('64%');
+    for (const value of [undefined, '64', -1, 101]) {
+      send(64);
+      send(value);
+      expect(opacity()).toBe('');
+    }
+  });
+
   it('requests NAS files with filters and accepts only the matching reply from the parent', async () => {
     vi.stubGlobal('crypto', { getRandomValues: crypto.getRandomValues.bind(crypto) });
     const pending = pickNasFiles({ multiple: true, extensions: ['.png'], directory: '/photos' });

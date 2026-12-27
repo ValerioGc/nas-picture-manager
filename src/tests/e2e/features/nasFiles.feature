@@ -11,3 +11,8 @@ Feature: Open images from the NAS
     When I open an image in the NAS frame
     And Explorer is unavailable for the next selection
     Then an Explorer error is shown and the NAS image stays open
+
+  Scenario: The folder of a NAS image starts with the name of its disk
+    Given I open the viewer inside the NAS shell
+    When I open an image in the NAS frame
+    Then its details name the disk and the folder

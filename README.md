@@ -50,10 +50,10 @@ Stale preview answers are ignored.
 
 For animated or multi-page images the first frame or page is shown. The EXIF orientation is applied
 at opening. The NAS picker lets the user choose images in the volumes Explorer is allowed to read.
-The file is read when it is viewed; the logical path of the folder is shown in the details. Creation
-date and last NAS modification are not provided by the selection protocol. In standalone mode, the
-browser selection lets the user scroll through the chosen files without reaching the other files of
-the folder; folder and creation date are not available.
+The file is read when it is viewed; the details show its folder, starting with the name of the disk.
+Creation date and last NAS modification are not provided by the selection protocol. In standalone
+mode, the browser selection lets the user scroll through the chosen files without reaching the other
+files of the folder; folder and creation date are not available.
 
 ## Editing and saving
 

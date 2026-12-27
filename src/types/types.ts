@@ -28,6 +28,11 @@ export interface PickedFile {
   url: string;
 }
 
+export interface VolumeName {
+  id: string;
+  name: string;
+}
+
 export interface FilePickerOptions {
   multiple?: boolean;
   extensions?: string[];

@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useImageViewer } from '@/composables/useImageViewer';
 import { imageDocument, imagePacket } from '@tests/fixtures';
 
+vi.mock('@/services/volumes', () => ({ folderLabel: async () => 'Dati / Foto' }));
+
 const fetchMock = vi.fn();
 let viewer: ReturnType<typeof useImageViewer>;
 let wrapper: ReturnType<typeof mount>;
@@ -49,7 +51,7 @@ describe('useImageViewer', () => {
       files[0]?.url,
       expect.objectContaining({ signal: expect.any(AbortSignal) }),
     );
-    expect(viewer.info.value?.folder).toBe('/photos');
+    expect(viewer.info.value?.folder).toBe('Dati / Foto');
     expect(viewer.info.value?.modified).toBeNull();
     viewer.navigate(1);
     await flushPromises();

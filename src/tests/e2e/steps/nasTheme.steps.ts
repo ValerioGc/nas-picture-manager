@@ -9,6 +9,9 @@ Given('I open the viewer inside the NAS shell', async ({ page }) => {
   await page.route('**/apps/nas-file-manager/api/downloads?path=*', (route) =>
     route.fulfill({ contentType: 'image/png', body: fixture }),
   );
+  await page.route('**/apps/nas-file-manager/api/volumes', (route) =>
+    route.fulfill({ json: [{ id: 'disk-1', name: 'Dati', kind: 'internal' }] }),
+  );
   await page.route('**/nas-theme-shell', (route) =>
     route.fulfill({
       contentType: 'text/html',
@@ -23,7 +26,7 @@ Given('I open the viewer inside the NAS shell', async ({ page }) => {
             const mode = document.body.dataset.picker;
             frame.contentWindow.postMessage({
               nas: 1, type: 'pick-files-result', requestId: event.data.requestId,
-              files: mode ? [] : [{ name: 'palette.png', path: '/photos/palette.png', url: new URL('/apps/nas-file-manager/api/downloads?path=photos%2Fpalette.png', location.origin).href }],
+              files: mode ? [] : [{ name: 'palette.png', path: '/disk-1/photos/palette.png', url: new URL('/apps/nas-file-manager/api/downloads?path=disk-1%2Fphotos%2Fpalette.png', location.origin).href }],
               cancelled: mode === 'cancel', ...(mode === 'error' ? { error: 'Explorer unavailable' } : {})
             }, location.origin);
             return;
@@ -85,6 +88,13 @@ Then(
     });
   },
 );
+
+Then('its details name the disk and the folder', async ({ page }) => {
+  const viewer = page.frameLocator('iframe');
+  await viewer.getByTestId('info_toggle').click();
+  await expect(viewer.getByTestId('image_sidebar')).toContainText('Dati / photos');
+  await expect(viewer.getByTestId('image_sidebar')).not.toContainText('disk-1');
+});
 
 When('I cancel the next NAS selection', async ({ page }) => {
   await page.evaluate(() => {
