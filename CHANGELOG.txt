@@ -2,6 +2,12 @@
 
 All notable changes to nas-picture-manager are documented in this file.
 
+## [0.9.6]
+
+### Added
+
+- Update NAS base app to version 0.9.7 and enhance folder labeling in details.
+
 ## [0.9.5]
 
 ### Changed

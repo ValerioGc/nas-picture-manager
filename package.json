@@ -2,7 +2,7 @@
   "name": "nas-picture-manager",
   "private": true,
   "type": "module",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "dependencies": {
     "@valeriogc/nas-base-app": "0.9.7",
     "pinia": "4.1.1",
