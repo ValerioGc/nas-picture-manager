@@ -3,7 +3,7 @@
   "app": {
     "id": "nas-picture-manager",
     "name": "Picture Manager",
-    "version": "0.9.6",
+    "version": "0.9.7",
     "icon": "icon.svg",
     "category": "media",
     "system": false
